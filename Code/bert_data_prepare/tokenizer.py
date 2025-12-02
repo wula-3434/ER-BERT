@@ -248,7 +248,7 @@ class TCRBertTokenizer():
 
 
 def get_tokenizer(tokenizer_name, add_hyphen, logger, vocab_dir, token_length_list=[2,3]):
-    if tokenizer_name == 'common':
+    if tokenizer_name == 'UAA':
         MyTokenizer = CommonTokenizer(logger=logger, add_hyphen=add_hyphen)
 
     elif tokenizer_name == 'FMFM':

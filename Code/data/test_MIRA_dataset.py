@@ -207,7 +207,8 @@ class EpitopeReceptorDataset(object):
         return data_for_generation_df, data_for_discriminator_df
 
     def _load_data(self):
-        pos_pair_df = pd.read_csv(join(self.data_dir, 'full.csv'))
+        pos_pair_df = pd.read_csv(self.data_dir)
+        # pos_pair_df = pd.read_csv(join(self.data_dir, 'full.csv'))
         column_rename_dict = {'epitope': 'epitope', 'cdr3b': 'beta'}
         pos_pair_df.rename(columns=column_rename_dict, inplace=True)
         pos_pair_df['label'] = [1] * len(pos_pair_df)
@@ -225,16 +226,17 @@ class EpitopeReceptorDataset(object):
             neg_pair_df = self.__negative_sampling(pos_pair_df=data_for_discriminator_df, discriminator=True)
         else:
             data_for_generation_df, data_for_discriminator_df = None, None
-            neg_pair_df = self.__negative_sampling(pos_pair_df=pos_pair_df, discriminator=False)
+            neg_pair_df = None#self.__negative_sampling(pos_pair_df=pos_pair_df, discriminator=False)
         
         return pos_pair_df, neg_pair_df, data_for_generation_df, data_for_discriminator_df
 
     def __load_full_seqs(self):
         self.logger.info(f'Loading full seqs list of epitope, alpha and beta')
-        epitope_seq_df = pd.read_csv(join(self.seq_dir, 'epitope.csv'))
+        epitope_seq_df = pd.read_csv(self.seq_dir)
+        # epitope_seq_df = pd.read_csv(join(self.seq_dir, 'epitope.csv'))
         epitope_seq_list = list(epitope_seq_df['epitope'])
-
-        beta_seq_df = pd.read_csv(join(self.seq_dir, 'beta.csv'))
+        beta_seq_df = pd.read_csv(self.seq_dir)
+        # beta_seq_df = pd.read_csv(join(self.seq_dir, 'beta.csv'))
         beta_seq_list = list(beta_seq_df['beta'])
 
         return epitope_seq_list, beta_seq_list

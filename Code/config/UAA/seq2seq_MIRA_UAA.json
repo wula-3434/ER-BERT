@@ -7,18 +7,18 @@
         "args":{
             "seed": 0,
             "batch_size": 512,
-            "data_dir": "../ProcessedData/MIRA",
-            "seq_dir": "../ProcessedData/merged",
+            "data_dir": "data/test_epi_I_top4_II_top1_80668(5).csv",
+            "seq_dir": "data/test_epi_I_top4_II_top1_80668(5).csv",
             "shuffle": true,
             "neg_ratio": 1.0,
             "validation_split": 0.1, 
             "test_split": 0.1,
-            "generation_discriminator_split": true,
+            "generation_discriminator_split": false,
 
             "epitope_vocab_dir": "../ProcessedData/vocab/epitope-2-3.csv",
             "receptor_vocab_dir": "../ProcessedData/vocab/beta-2-3.csv",
-            "epitope_tokenizer_dir": "../Result/checkpoints/BERT-Epitope-Pretrain-UAA-MAA/XXXX_XXXXXX",
-            "receptor_tokenizer_dir": "../Result/checkpoints/BERT-Beta-Pretrain-UAA-MAA/XXXX_XXXXXX",
+            "epitope_tokenizer_dir": null,
+            "receptor_tokenizer_dir": null,
             "epitope_tokenizer_name": "UAA",
             "receptor_tokenizer_name": "UAA",
             "epitope_seq_name": "epitope", 
@@ -65,7 +65,7 @@
     },
 
     "TransformerVariant": "Epitope-Receptor",
-    "resume": "../Result/checkpoints/MIRA-ERTransformer-Finetuning-Seq2seq-UAA/XXXX_XXXXXX",
+    "resume": "/root/autodl-tmp/UAA/ERTransformer",
     "discriminator_resume": "../Result/checkpoints/External-MIRA-BSP-UAA/XXXX_XXXXXX/model_best.pth",
 
     "trainer": {
